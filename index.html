@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>新竹旅遊介紹網站</title>
+  <meta name="theme-color" content="#1c3a3f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="fs-btn" id="fs" type="button" hidden>全螢幕</button>
+  <header class="site-header">
+    <a class="brand" href="#home">新竹旅遊</a>
+    <nav aria-label="主選單">
+      <a href="#home">首頁</a>
+      <a href="#explore">探索</a>
+      <a href="#plan">一日行程</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 首頁 -->
+    <section id="home" class="hero">
+      <span class="watermark" aria-hidden="true">竹</span>
+      <p class="eyebrow">風城新竹 · HSINCHU</p>
+      <h1>新竹旅遊介紹網站</h1>
+      <p class="lead">整理新竹的景點、美食與一日行程，讓第一次來的旅人能快速規劃行程。</p>
+      <a class="btn" href="#explore">開始探索</a>
+    </section>
+
+    <!-- 探索：分類由 script.js 產生 -->
+    <section id="explore" class="section">
+      <p class="kicker">01</p>
+      <h2>探索新竹</h2>
+      <p class="hint">依類型瀏覽景點與美食，點選分類即可篩選。</p>
+      <div class="filters" id="typeFilter" role="group" aria-label="類型"></div>
+      <div class="filters" id="catFilter" role="group" aria-label="分類"></div>
+      <div id="cards"></div>
+    </section>
+
+    <!-- 一日行程：先選元素，再自動排出行程 -->
+    <section id="plan" class="section">
+      <p class="kicker">02</p>
+      <h2>一日行程規劃</h2>
+      <p class="hint">選擇想包含的元素，以及同行、天氣、節奏，系統會依距離、營業時間與偏好排出一天的行程。</p>
+      <div id="picker"></div>
+      <button class="btn-solid" id="build" type="button">換一組行程</button>
+      <p class="note" id="plan-msg" aria-live="polite"></p>
+      <p class="note" id="plan-sum"></p>
+      <ol class="plan" id="plan-list"></ol>
+      <p class="note">每個時段都能用下拉選單更換景點或餐點，也可以改成「自由安排」，時間與距離會跟著重算。調整上方條件會重新排行程，建議最後再手動微調。時間與距離為估算，實際請以現場為準。</p>
+
+      <a class="map-btn" id="route-link" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟整天路線 →</a>
+
+      <div class="map" id="map" role="region" aria-label="行程地圖"></div>
+      <p class="note">※ 標記依行程順序編號；地圖位置僅供參考，美食標記代表周邊區域。</p>
+    </section>
+  </main>
+
+  <footer>新竹旅遊介紹網站・網頁製作課程期末實作</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>演算法比較實驗｜新竹旅遊介紹網站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">新竹旅遊</a>
+    <nav><a href="index.html">回首頁</a></nav>
+  </header>
+  <main>
+    <section class="section">
+      <p class="kicker">實驗</p>
+      <h2>行程演算法比較</h2>
+      <p class="hint">同一組條件下，比較三種排法：隨機排、貪婪（逐站挑當下最高分）、整天最佳化。</p>
+      <button class="btn-solid" id="run" type="button">執行實驗</button>
+      <p class="note" id="status" aria-live="polite"></p>
+      <div class="result-wrap">
+        <table class="result">
+          <thead><tr><th>方法</th><th>平均站數</th><th>總移動距離（km）</th><th>每站移動距離（km）</th><th>有營業時間衝突的行程</th><th>適合同行者的站數</th><th>涵蓋已選分類</th><th>雨天戶外站數</th></tr></thead>
+          <tbody id="result-body"></tbody>
+        </table>
+      </div>
+      <p class="note">方法：3 種分類組合 × 3 種同行 × 2 種天氣 × 2 種節奏，共 36 組條件；隨機排每組重複 200 次取平均。衝突指行程中至少有一站不在營業時段內；涵蓋已選分類指行程包含了幾成使用者勾選的分類。距離為直線距離估算，營業時間與座標以網站目前的資料為準，資料更新後請重新執行。</p>
+    </section>
+  </main>
+  <footer>新竹旅遊介紹網站・網頁製作課程期末實作</footer>
+  <script src="script.js"></script>
+  <script src="experiment.js"></script>
+</body>
+</html>
